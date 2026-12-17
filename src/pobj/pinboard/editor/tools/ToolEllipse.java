@@ -10,6 +10,10 @@ public class ToolEllipse implements Tool{
 
 	private double oriX, oriY, endX, endY;
 	private Color color;
+	
+	public ToolEllipse() {
+		this.color = color.BLACK;
+	}
 	public ToolEllipse(Color color) {
 		this.color = color;
 	}

@@ -10,8 +10,6 @@ import javafx.scene.control.MenuBar;
 import javafx.scene.control.MenuItem;
 import javafx.scene.control.Separator;
 import javafx.scene.control.ToolBar;
-import javafx.scene.input.MouseEvent;
-import javafx.scene.layout.Region;
 import javafx.scene.layout.VBox;
 import javafx.scene.paint.Color;
 import javafx.scene.shape.Rectangle;
@@ -29,7 +27,6 @@ public class EditorWindow implements EditorInterface, ClipboardListener{
 	private VBox vbox;
 	private MenuBar menuBar;
 	private ToolBar toolBar;
-	private ToolBar colorBar;
 	private Label statusBar;
 	
 	private Tool currentTool;
@@ -82,7 +79,34 @@ public class EditorWindow implements EditorInterface, ClipboardListener{
 		
 		//Tools
 		Menu toolsMenu = new Menu("Tools");
+		MenuItem group = new MenuItem("Group");
+		MenuItem ungroup = new MenuItem("Ungroup");		
+		toolsMenu.getItems().addAll(group, ungroup);
+		//actions pour group et ungroup
+		group.setOnAction(e->{
+			//grouper se fait en 4 étapes
+			//1e étape : ôter ou enlever des élements séléctionnés
+			board.removeClip(selected.getContents());
+			//2e étape : créer un nouvel objet group
+			ClipGroup clipGroup = new ClipGroup();
+			//3e étape : ajouter les éléments séléctionnés au group
+			for(Clip c : selected.getContents()) {
+				clipGroup.addClip(c);
+			}
+			//4e étape : ajouter le group à la planche
+			board.addClip(clipGroup);
+		});
 		
+		ungroup.setOnAction(e->{
+			for(Clip c : selected.getContents()) {
+				if(c instanceof ClipGroup cg) {
+					for(Clip clipDeCg : cg.getClips()) {
+						cg.removeClip(clipDeCg);
+						board.addClip(clipDeCg);
+					}
+				}
+			}
+		});
 		
 		//ajout de File, Edit, Tools à la barre de Menu
 		menuBar.getMenus().addAll(fileMenu, editMenu, toolsMenu);	
@@ -111,12 +135,17 @@ public class EditorWindow implements EditorInterface, ClipboardListener{
 			if(currentTool != null && currentTool instanceof ToolRect toolRect) {
 				toolRect.setColor(Color.RED);
 			}
+			else if(currentTool != null && currentTool instanceof ToolEllipse toolEll) {
+				toolEll.setColor(Color.RED);
+			}
 		});
 		Button blueButton = createColorButton(Color.BLUE);
 		blueButton.setOnAction(e->{
 			currentColor = Color.BLUE;
 			if(currentTool != null && currentTool instanceof ToolRect toolRect) {
 				toolRect.setColor(Color.BLUE);
+			}else if(currentTool != null && currentTool instanceof ToolEllipse toolEll) {
+				toolEll.setColor(Color.BLUE);
 			}
 		});
 		Button whiteButton = createColorButton(Color.WHITE);
@@ -124,6 +153,8 @@ public class EditorWindow implements EditorInterface, ClipboardListener{
 			currentColor = Color.WHITE;
 			if(currentTool != null && currentTool instanceof ToolRect toolRect) {
 				toolRect.setColor(Color.WHITE);
+			}else if(currentTool != null && currentTool instanceof ToolEllipse toolEll) {
+				toolEll.setColor(Color.WHITE);
 			}
 		});
 
@@ -132,6 +163,8 @@ public class EditorWindow implements EditorInterface, ClipboardListener{
 			currentColor = Color.GREEN;
 			if(currentTool != null && currentTool instanceof ToolRect toolRect) {
 				toolRect.setColor(Color.GREEN);
+			}else if(currentTool != null && currentTool instanceof ToolEllipse toolEll) {
+				toolEll.setColor(Color.GREEN);
 			}
 		});
 
@@ -140,6 +173,8 @@ public class EditorWindow implements EditorInterface, ClipboardListener{
 			currentColor = Color.MISTYROSE;
 			if(currentTool != null && currentTool instanceof ToolRect toolRect) {
 				toolRect.setColor(Color.MISTYROSE);
+			}else if(currentTool != null && currentTool instanceof ToolEllipse toolEll) {
+				toolEll.setColor(Color.MISTYROSE);
 			}
 		});
 
@@ -148,6 +183,8 @@ public class EditorWindow implements EditorInterface, ClipboardListener{
 			currentColor = Color.PURPLE;
 			if(currentTool != null && currentTool instanceof ToolRect toolRect) {
 				toolRect.setColor(Color.PURPLE);
+			}else if(currentTool != null && currentTool instanceof ToolEllipse toolEll) {
+				toolEll.setColor(Color.PURPLE);
 			}
 		});
 
@@ -156,6 +193,8 @@ public class EditorWindow implements EditorInterface, ClipboardListener{
 			currentColor = Color.BLACK;
 			if(currentTool != null && currentTool instanceof ToolRect toolRect) {
 				toolRect.setColor(Color.BLACK);
+			}else if(currentTool != null && currentTool instanceof ToolEllipse toolEll) {
+				toolEll.setColor(Color.BLACK);
 			}
 		});
 
@@ -164,6 +203,8 @@ public class EditorWindow implements EditorInterface, ClipboardListener{
 			currentColor = Color.YELLOW;
 			if(currentTool != null && currentTool instanceof ToolRect toolRect) {
 				toolRect.setColor(Color.YELLOW);
+			}else if(currentTool != null && currentTool instanceof ToolEllipse toolEll) {
+				toolEll.setColor(Color.YELLOW);
 			}
 		});
 
@@ -172,6 +213,8 @@ public class EditorWindow implements EditorInterface, ClipboardListener{
 			currentColor = Color.LIMEGREEN;
 			if(currentTool != null && currentTool instanceof ToolRect toolRect) {
 				toolRect.setColor(Color.LIMEGREEN);
+			}else if(currentTool != null && currentTool instanceof ToolEllipse toolEll) {
+				toolEll.setColor(Color.LIMEGREEN);
 			}
 		});
 

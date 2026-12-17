@@ -97,6 +97,7 @@ public class ClipGroupTest {
 		assertEquals(400., group.getTop(), 0.);
 		assertEquals(460., group.getBottom(), 0.);
 
+		//début d'erreur
 		assertEquals(200., rect1.getLeft(), 0.);
 		assertEquals(210., rect1.getRight(), 0.);
 		assertEquals(400., rect1.getTop(), 0.);

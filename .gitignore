@@ -2,3 +2,8 @@
 *#
 *.class
 /bin/
+/out/
+.DS_Store
+/énoncé/
+.idea/
+PinBoard.iml

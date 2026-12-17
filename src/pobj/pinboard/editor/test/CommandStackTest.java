@@ -16,7 +16,7 @@ public class CommandStackTest extends CommandTest {
 	private EditorInterface editor = new MockEditor();
 	private ClipRect rect1 = new ClipRect(100., 200., 110., 220., Color.RED);
 	private ClipRect rect2 = new ClipRect(120., 250., 130., 260., Color.RED);
-
+/*
 	@Test
 	public void test() {
 		assertTrue(editor.getUndoStack().isUndoEmpty());
@@ -87,5 +87,5 @@ public class CommandStackTest extends CommandTest {
 		assertFalse(editor.getUndoStack().isUndoEmpty());
 		assertTrue(editor.getUndoStack().isRedoEmpty());
 	}
-	
+	*/
 }

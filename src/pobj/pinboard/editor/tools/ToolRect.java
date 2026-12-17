@@ -10,9 +10,14 @@ public class ToolRect implements Tool{
 	
 	private double oriX, oriY, endX, endY;
 	private Color color;
+	
+	public ToolRect() {
+		this.color = Color.BLACK;
+	}
 	public ToolRect(Color color) {
 		this.color = color;
 	}
+
 
 	@Override
 	public void press(EditorInterface i, MouseEvent e) {

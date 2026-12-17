@@ -1,9 +1,8 @@
 # PinBoard: a vector drawing editor in Java / JavaFX
 
-A small vector drawing editor, in the spirit of Inkscape or Illustrator, built during my **L3 Computer Science** year at **Sorbonne Université** (course *LU3IN002 – Programmation par objets*, 2024–25).
+A small vector drawing editor, in the spirit of Inkscape or Illustrator, built during my **L3 Computer Science** year at **Sorbonne Université** (course LU3IN002 – Programmation Objet avancée).
 
 The editor itself is deliberately simple. The point of the project is the **architecture**: an extensible design built on delegation, programming against interfaces, and classic **object-oriented design patterns**.
-
 
 ---
 
@@ -19,7 +18,11 @@ PinBoard lets you place graphical elements (*clips*) on a drawing surface (a *bo
 - **Copy, paste and delete** through a clipboard that is **shared between all open windows**, so you can copy from one drawing to another.
 - Open **several editor windows** at once, each with its own drawing (File → New / Close).
 - **Group and ungroup** elements so they behave as a single shape *(in progress)*.
-- **Undo / redo** without limit *(planned)*.
+
+---
+## Quick demo
+![PinBoard demo](assets/demo-og.gif)
+
 
 ---
 
@@ -34,13 +37,6 @@ PinBoard lets you place graphical elements (*clips*) on a drawing surface (a *bo
 | **Command** | `editor.commands.Command` (`CommandAdd`, `CommandMove`, `CommandGroup`, `CommandUngroup`) and `CommandStack` | Each action that changes the board becomes an object with `execute()` and `undo()`. Two stacks (undo and redo) make undo/redo possible to any depth. *(in progress)* |
 | **Prototype** | `Clip.copy()` | Copy/paste works by asking each clip to clone itself, without knowing its concrete class. |
 
-Other object-oriented principles used throughout:
-
-- **Programming against interfaces:** `Board` and `Selection` only know about `Clip`, never about `ClipRect` or `ClipEllipse`.
-- **Abstract class for shared code:** `AbstractClip` holds the geometry and colour logic shared by every shape. Subclasses only provide `draw` and `copy`, and override `isSelected` where needed (an ellipse uses its equation).
-- **Low coupling through `EditorInterface`:** tools see only what the editor chooses to expose (board, selection, command stack), not the whole window.
-- **Separation of model and view:** the `document` package (the drawing model) has no dependency on the `editor` package (the GUI).
-- **Mock objects for testing:** the tool tests use a `MockEditor` instead of a real JavaFX window.
 
 ---
 
