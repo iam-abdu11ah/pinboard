@@ -17,7 +17,7 @@ PinBoard lets you place graphical elements (*clips*) on a drawing surface (a *bo
 - **Move** the selected elements by dragging them.
 - **Copy, paste and delete** through a clipboard that is **shared between all open windows**, so you can copy from one drawing to another.
 - Open **several editor windows** at once, each with its own drawing (File → New / Close).
-- **Group and ungroup** elements so they behave as a single shape *(in progress)*.
+- **Group and ungroup** elements so they behave as a single shape.
 
 ---
 ## Quick demo
@@ -69,7 +69,7 @@ Unit tests (JUnit 5) are in the `test` sub-package next to each package.
 
 ## Running it
 
-**Requirements:** JDK 17+ (developed with JDK 21) and the [JavaFX SDK](https://gluonhq.com/products/javafx/) for your OS and CPU (e.g. macOS aarch64 for Apple Silicon).
+**Requirements:** JDK 17+ and the [JavaFX SDK](https://gluonhq.com/products/javafx/).
 
 The project is a Java module (`src/module-info.java`), so JavaFX and JUnit must be on the **module path**.
 
@@ -78,12 +78,6 @@ The project is a Java module (`src/module-info.java`), so JavaFX and JUnit must 
 2. *Project Structure → Libraries:* add the JavaFX SDK's `lib` folder and JUnit 5.
 3. Run `pobj.pinboard.editor.EditorMain`.
 
-**Command line**
-```bash
-FX=/path/to/javafx-sdk/lib
-javac -d out --module-path "$FX:/path/to/junit-jars" $(find src -name "*.java")
-java --module-path "$FX:out" -m pobj.pinboard/pobj.pinboard.editor.EditorMain
-```
 
 ---
 
